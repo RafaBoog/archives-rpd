@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registros · Arquivo R.P.D.</title>
+<meta name="theme-color" content="#080a09">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon_registros.png">
+<link rel="apple-touch-icon" href="./icons/icon_registros.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="shell" id="appShell">
+  <header class="masthead">
+    <div class="mast-top">
+      <div class="title-wrap">
+        <h1><span class="pre">Dossiê Tático · R.P.D.</span>Nativo <span class="hl">de Raccoon</span></h1>
+      </div>
+
+      <div class="hud-right">
+        <div class="save-tools" aria-label="Backup do progresso">
+          <button type="button" class="save-chip-btn" id="exportSaveBtn" title="Baixar save (.json)" aria-label="Baixar save">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Salvar</span>
+          </button>
+          <button type="button" class="save-chip-btn" id="importSaveBtn" title="Carregar save (.json)" aria-label="Carregar save">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Carregar</span>
+          </button>
+          <input type="file" id="importSaveInput" accept=".json,application/json" hidden>
+        </div>
+        <div class="dateline-right"><span class="beacon"></span><span>29 Set 1998 · R.P.D.</span></div>
+        <div class="score-cluster">
+          <div class="mini-ecg" id="miniEcg" aria-hidden="true">
+            <div class="mini-ecg-top">
+              <span id="ecgStatus">PERIGO</span>
+              <span id="ecgPct">0%</span>
+            </div>
+            <svg viewBox="0 0 120 26" preserveAspectRatio="none">
+              <path class="bg" pathLength="200" d="M0 14 H28 L33 14 L37 4 L42 23 L47 9 L51 14 H82 L87 14 L91 5 L96 22 L100 14 H120"/>
+              <path class="live" pathLength="200" d="M0 14 H28 L33 14 L37 4 L42 23 L47 9 L51 14 H82 L87 14 L91 5 L96 22 L100 14 H120"/>
+            </svg>
+          </div>
+          <div class="big-score" aria-live="polite"><span id="count">00</span><small>/81</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="hazard-rule"></div>
+  </header>
+
+  <main class="list-viewport" id="listViewport">
+    <ul class="list" id="list"></ul>
+  </main>
+
+  <section class="wire-slider-wrap" id="wireSliderWrap" aria-label="Filtro deslizante">
+    <div class="ephemeral-label" id="ephemeralLabel" role="status">Todos os Registros (81)</div>
+
+    <div class="search-bar-above" id="searchBarAbove" hidden>
+      <input type="search" class="search-field" id="searchInput" placeholder="Buscar nº, registro, dica ou modelo...">
+    </div>
+
+    <div class="wire-rail" id="wireRail">
+      <div class="wire-line"></div>
+      <div class="wire-bead" id="wireBead"></div>
+    </div>
+
+    <div class="wire-icons" id="wireIcons" role="tablist" aria-label="Categorias"></div>
+  </section>
+
+  <section class="revolver-deck" aria-label="Tambor de Alvos na Mira">
+    <div class="target-monitor" id="visorBox">
+      <div class="mon-upper">
+        <div class="mon-meta-row">
+          <div class="mon-status-txt">
+            <div>Tambor · <strong id="ammoCount">0/6</strong></div>
+            <span id="chamberPos">· Câm 01</span>
+          </div>
+          <div class="floating-tools">
+            <button type="button" class="float-icon-btn" id="primaryToolBtn" aria-label="Ocultar concluídos"></button>
+            <button type="button" class="float-icon-btn" id="secondaryToolBtn" aria-label="Zerar progresso"></button>
+          </div>
+        </div>
+        <div class="mon-title empty" id="monTitle" title="Toque para localizar este registro na lista">Câmara 01 Livre</div>
+      </div>
+
+      <div class="mon-lower">
+        <div class="mon-desc-scroll" id="monDesc"></div>
+        <div class="mon-actions" id="monActions"></div>
+      </div>
+    </div>
+
+    <div class="cylinder-stage" id="cylinderStage" title="Arraste para girar o tambor ou toque em uma câmara">
+      <div class="cylinder-drum" id="cylinderDrum">
+        <svg class="drum-silhouette" viewBox="0 0 110 110" aria-hidden="true">
+          <defs>
+            <radialGradient id="steelGrad" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#35403a"/>
+              <stop offset="55%" stop-color="#1a211d"/>
+              <stop offset="100%" stop-color="#0b0e0c"/>
+            </radialGradient>
+            <mask id="flutedMask">
+              <circle cx="55" cy="55" r="52" fill="white"/>
+              <circle cx="81" cy="10" r="10.5" fill="black"/>
+              <circle cx="107" cy="55" r="10.5" fill="black"/>
+              <circle cx="81" cy="100" r="10.5" fill="black"/>
+              <circle cx="29" cy="100" r="10.5" fill="black"/>
+              <circle cx="3" cy="55" r="10.5" fill="black"/>
+              <circle cx="29" cy="10" r="10.5" fill="black"/>
+            </mask>
+          </defs>
+          <g mask="url(#flutedMask)">
+            <circle cx="55" cy="55" r="52" fill="url(#steelGrad)"/>
+            <circle cx="55" cy="55" r="50.5" fill="none" stroke="#5c6d62" stroke-width="2"/>
+            <circle cx="55" cy="55" r="45" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 3"/>
+          </g>
+          <circle cx="55" cy="55" r="12" fill="#181f1b" stroke="#68786e" stroke-width="1.5"/>
+          <circle cx="55" cy="55" r="4.5" fill="#060807"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="tracker-modal" id="trackerModal" hidden role="dialog" aria-modal="true" aria-label="Mr. Raccoon Tracker">
+  <div class="tracker-modal-bar">
+    <div class="tracker-modal-title">
+      <span>● Dossiê Mr. Raccoon (15 Unidades)</span>
+    </div>
+    <button type="button" class="tracker-modal-close" id="closeTrackerBtn">Voltar aos Registros ×</button>
+  </div>
+  <iframe class="tracker-iframe" id="trackerIframe" title="Mr. Raccoon Tracker"></iframe>
+</div>
+
+<script src="./records.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "Nativo de Raccoon · Arquivo R.P.D.",
+  "short_name": "Arquivo R.P.D.",
+  "description": "Rastreador tático dos 81 Registros de Resident Evil 2.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080a09",
+  "theme_color": "#080a09",
+  "icons": [
+    {
+      "src": "./icons/icon_registros.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon_registros.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
